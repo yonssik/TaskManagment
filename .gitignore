@@ -1,0 +1,28 @@
+# Build artifacts
+[Bb]in/
+[Oo]bj/
+*.user
+*.rsuser
+*.suo
+*.cache
+*.log
+
+# Visual Studio
+.vs/
+Generated/*
+launchSettings.json
+
+# Dotnet
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Logs
+logs/
+*.tlog
+
+# Others
+*.ide/
+*.tmp
+*.orig
+*.swp

@@ -1,0 +1,83 @@
+### Task Management System - API Testing
+### Use this file with VS Code REST Client extension or any HTTP client
+
+### 1. Create a root task
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Main Project",
+  "description": "Top-level project task",
+  "isActive": true
+}
+
+###
+
+### 2. Create a child task (replace {parent-id} with actual ID from step 1)
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Phase 1",
+  "description": "First phase of the project",
+  "parentId": "{parent-id}",
+  "isActive": true
+}
+
+###
+
+### 3. Create a grandchild task (replace {parent-id} with ID from step 2)
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Design Phase",
+  "description": "Design and planning",
+  "parentId": "{parent-id}",
+  "isActive": true
+}
+
+###
+
+### 4. Get all tasks
+GET http://localhost:5000/api/tasks
+
+###
+
+### 5. Get specific task with analysis (replace {task-id})
+GET http://localhost:5000/api/tasks/{task-id}
+
+###
+
+### 6. Update task status (replace {task-id})
+PUT http://localhost:5000/api/tasks/{task-id}/status
+Content-Type: application/json
+
+{
+  "isActive": false
+}
+
+###
+
+### 7. Delete task (replace {task-id})
+DELETE http://localhost:5000/api/tasks/{task-id}
+
+###
+
+### 8. Test with pre-configured sample data
+GET http://localhost:5000/api/tasks/test-task-1
+
+###
+
+### 9. Analyze sample task directly
+GET http://localhost:5002/api/TaskAnalyzer/analyze-task/test-task-1
+
+###
+
+### 10. Check service health
+GET http://localhost:5001/api/tasks/health
+
+###
+
+### 11. Check Task Analyzer health
+GET http://localhost:5002/api/TaskAnalyzer/health
